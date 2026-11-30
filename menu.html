@@ -218,12 +218,133 @@ table{max-width:100%;width:100%;border-collapse:collapse}
   header { position:sticky; top:0; }
 }
 
+
+/* ===== Rebuilt menu layout: independent category links and complete thumbnails ===== */
+.menu-intro{margin-bottom:26px}
+.menu-intro>h2{margin-bottom:8px}
+.menu-intro>p{margin:0 0 18px}
+.category-nav{
+  position:static !important;
+  display:grid !important;
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  gap:10px !important;
+  width:100% !important;
+  height:auto !important;
+  min-height:0 !important;
+  margin:18px 0 0 !important;
+  padding:0 !important;
+  background:transparent !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  overflow:visible !important;
+  z-index:auto !important;
+}
+.category-nav a{
+  display:flex !important;
+  position:static !important;
+  width:100% !important;
+  min-width:0 !important;
+  min-height:48px !important;
+  align-items:center !important;
+  justify-content:center !important;
+  margin:0 !important;
+  padding:10px 14px !important;
+  border:2px solid var(--red) !important;
+  border-radius:30px !important;
+  background:var(--yellow) !important;
+  color:var(--black) !important;
+  font-size:16px !important;
+  font-weight:1000 !important;
+  line-height:1.35 !important;
+  text-align:center !important;
+  white-space:normal !important;
+  box-shadow:0 3px 0 #b70015;
+  transition:transform .15s,background .15s,color .15s;
+}
+.category-nav a:hover,.category-nav a:focus-visible{
+  background:var(--red) !important;color:#fff !important;transform:translateY(-2px)
+}
+.menu-category{
+  margin:34px 0 48px !important;
+  scroll-margin-top:100px !important;
+}
+.category-heading{margin-bottom:18px !important}
+.menu-grid{
+  display:grid !important;
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  align-items:stretch !important;
+  gap:18px !important;
+}
+.product{
+  display:flex !important;
+  flex-direction:column !important;
+  min-width:0 !important;
+  height:100% !important;
+  padding:12px !important;
+  border:2px solid #eee !important;
+  border-radius:18px !important;
+  background:#fff !important;
+  box-shadow:0 4px 0 #0000000c;
+}
+.product .photo{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  width:100% !important;
+  height:205px !important;
+  min-height:205px !important;
+  padding:8px !important;
+  background:#f8ead8 !important;
+  border-radius:14px !important;
+  overflow:hidden !important;
+}
+.product .photo img{
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  max-width:100% !important;
+  max-height:100% !important;
+  object-fit:contain !important;
+  object-position:center center !important;
+  padding:0 !important;
+  margin:0 !important;
+}
+.product-copy{flex:1 1 auto;padding:3px 3px 6px !important}
+.product h3{font-size:19px !important;line-height:1.4 !important;margin:11px 0 6px !important}
+.product p{font-size:14px !important;line-height:1.75 !important}
+@media(max-width:1000px){
+  .menu-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+}
+@media(max-width:650px){
+  .menu-intro{padding:18px !important}
+  .category-nav{
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:9px !important;
+    margin-top:14px !important;
+  }
+  .category-nav a{min-height:46px !important;font-size:14px !important;padding:9px 8px !important}
+  .menu-category{margin:28px 0 38px !important;scroll-margin-top:88px !important}
+  .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important}
+  .product{padding:8px !important;border-radius:14px !important}
+  .product .photo{height:clamp(120px,36vw,160px) !important;min-height:clamp(120px,36vw,160px) !important;padding:6px !important}
+  .product h3{font-size:15px !important;line-height:1.4 !important;margin:9px 0 5px !important}
+  .product p{font-size:12px !important;line-height:1.65 !important}
+}
+@media(max-width:380px){
+  .menu-grid{gap:8px !important}
+  .product{padding:6px !important}
+  .product .photo{height:116px !important;min-height:116px !important}
+  .product h3{font-size:14px !important}
+  .product p{font-size:11px !important}
+}
+
 </style></head><body><header><div class="wrap nav"><a class="brand" href="index.html" aria-label="串カツ山田 トップページ"><img src="assets/logo.png" alt="串カツ山田"></a><button class="menu-toggle" id="menuToggle" aria-label="メニューを開く">☰</button><nav id="mainNav"><a href="index.html" class="">ホーム</a><a href="menu.html" class="current">メニュー</a><a href="recruit.html" class="">採用情報</a><a href="history.html" class="">山田の歴史</a><a href="message.html" class="">会長からの言葉</a></nav></div></header><main class="wrap">
 <section class="page-title"><div class="eyebrow">MENU</div><h1>串カツメニュー</h1></section>
 <section class="panel menu-intro"><h2>山田の串カツ</h2><p>一本一本、揚げたてのおいしさを。お気に入りの串を見つけてください。</p>
-<nav class="category-nav" aria-label="メニュー分類">
+<div class="category-nav" aria-label="メニュー分類">
 <a href="#meat">肉串</a><a href="#vegetable">野菜串</a><a href="#mixed">ミックス串</a><a href="#seafood">海鮮串</a><a href="#sweet">甘串</a><a href="#other">その他串</a>
-</nav></section>
+</div></section>
 <section class="menu-category" id="meat"><div class="category-heading"><span>MEAT</span><h2>肉串</h2></div>
 <div class="menu-grid">
 <article class="product"><div class="photo"><img src="assets/menu_beef_kushikatsu.jpg" alt="串カツ牛" loading="lazy"></div><div class="product-copy"><h3>串カツ牛</h3><p>牛肉の旨みをぎゅっと閉じ込めた、サクッと香ばしい定番の一本。</p></div></article>
