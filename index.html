@@ -129,6 +129,96 @@ table{max-width:100%;width:100%;border-collapse:collapse}
  .nav-card{padding:8px;font-size:13px}
 }
 
+
+/* ===== Targeted mobile fixes: hero carousel, history contents and menu ===== */
+@media (max-width: 900px) {
+  .top-grid { grid-template-columns: minmax(0,1fr) !important; }
+}
+@media (max-width: 650px) {
+  /* Keep the home carousel visible; it was being collapsed to zero height. */
+  .top-grid { display:grid !important; grid-template-columns:minmax(0,1fr) !important; }
+  .top-grid > .hero {
+    display:block !important;
+    position:relative !important;
+    width:100% !important;
+    min-height:340px !important;
+    height:340px !important;
+    overflow:hidden !important;
+  }
+  .top-grid > .hero > .slide {
+    position:absolute !important;
+    inset:0 !important;
+    width:100% !important;
+    height:100% !important;
+    min-height:0 !important;
+    padding:18px 38px 42px !important;
+    display:none !important;
+    flex-direction:column !important;
+    justify-content:flex-start !important;
+    align-items:center !important;
+    gap:8px !important;
+    overflow:hidden !important;
+  }
+  .top-grid > .hero > .slide.active { display:flex !important; }
+  .top-grid > .hero .slide-copy { width:100% !important; max-width:100% !important; }
+  .top-grid > .hero .slide h1 { font-size:clamp(25px,7vw,34px) !important; line-height:1.2 !important; margin:8px 0 !important; }
+  .top-grid > .hero .slide p { font-size:14px !important; line-height:1.5 !important; margin:5px 0 !important; }
+  .top-grid > .hero .slide img {
+    width:min(74%,270px) !important;
+    height:128px !important;
+    max-height:128px !important;
+    object-fit:contain !important;
+    margin:0 auto !important;
+  }
+  .top-grid > .hero .slide .pill { position:absolute !important; right:12px !important; bottom:40px !important; font-size:14px !important; padding:8px 11px !important; }
+  .top-grid > .hero .arrow { top:50% !important; width:34px !important; height:34px !important; font-size:23px !important; }
+  .top-grid > .hero .prev { left:5px !important; }
+  .top-grid > .hero .next { right:5px !important; }
+  .top-grid > .hero .dots { bottom:10px !important; }
+
+  /* History navigation must stay in normal flow and wrap as compact chips. */
+  .history-toc {
+    position:static !important;
+    display:flex !important;
+    flex-direction:row !important;
+    flex-wrap:wrap !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    width:100% !important;
+    height:auto !important;
+    min-height:0 !important;
+    padding:10px !important;
+    margin:16px 0 24px !important;
+    gap:8px !important;
+    background:#fff !important;
+    border:3px solid var(--red) !important;
+    border-radius:18px !important;
+    box-shadow:none !important;
+    z-index:auto !important;
+    overflow:visible !important;
+  }
+  .history-toc a {
+    display:inline-flex !important;
+    flex:0 0 auto !important;
+    width:auto !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    align-items:center !important;
+    justify-content:center !important;
+    padding:8px 13px !important;
+    margin:0 !important;
+    border:2px solid var(--red) !important;
+    border-radius:22px !important;
+    background:#fff !important;
+    color:#171717 !important;
+    font-size:14px !important;
+    line-height:1.35 !important;
+    white-space:nowrap !important;
+  }
+  .history-chapter { scroll-margin-top:85px !important; }
+  header { position:sticky; top:0; }
+}
+
 </style></head><body><header><div class="wrap nav"><a class="brand" href="index.html" aria-label="串カツ山田 トップページ"><img src="assets/logo.png" alt="串カツ山田"></a><button class="menu-toggle" id="menuToggle" aria-label="メニューを開く">☰</button><nav id="mainNav"><a href="index.html" class="current">ホーム</a><a href="menu.html" class="">メニュー</a><a href="recruit.html" class="">採用情報</a><a href="history.html" class="">山田の歴史</a><a href="message.html" class="">会長からの言葉</a></nav></div></header><main class="wrap" id="home">
 <section class="top-grid"><div class="hero">
 <article class="slide active"><div class="slide-copy"><span class="kicker">お知らせ</span><h1>ロゴが変わりました！</h1><p>新しくなった串カツ山田のロゴを<br>これからもよろしくお願いします！</p></div><img src="assets/logo_changed.png" alt="ロゴが新しくなりました 告知画像"></article>
@@ -148,11 +238,37 @@ table{max-width:100%;width:100%;border-collapse:collapse}
 </section>
 <div class="pdf-cta"><a href="assets/menu.pdf" target="_blank" rel="noopener">▤　PDFメニューを見る　❯</a></div></main><footer>© 串カツ山田　|　おいしさ、一本勝負。</footer>
 <script>
-const slides=[...document.querySelectorAll('.slide')],dots=[...document.querySelectorAll('.dots button')];let current=0,timer;
-function showSlide(n){current=(n+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle('active',i===current));dots.forEach((d,i)=>d.classList.toggle('active',i===current));}
-function restart(){clearInterval(timer);timer=setInterval(()=>showSlide(current+1),5000)}
-document.querySelector('.prev').addEventListener('click',()=>{showSlide(current-1);restart()});
-document.querySelector('.next').addEventListener('click',()=>{showSlide(current+1);restart()});
-dots.forEach((d,i)=>d.addEventListener('click',()=>{showSlide(i);restart()}));restart();
-document.getElementById('menuToggle').addEventListener('click',()=>document.getElementById('mainNav').classList.toggle('open'));
+const slides=[...document.querySelectorAll('.slide')];
+const dots=[...document.querySelectorAll('.dots button')];
+let current=0,timer=null;
+function showSlide(n){
+  if(!slides.length) return;
+  current=(n+slides.length)%slides.length;
+  slides.forEach((slide,i)=>{
+    slide.classList.toggle('active',i===current);
+    slide.setAttribute('aria-hidden',i===current?'false':'true');
+  });
+  dots.forEach((dot,i)=>{
+    dot.classList.toggle('active',i===current);
+    dot.setAttribute('aria-current',i===current?'true':'false');
+  });
+}
+function restartCarousel(){
+  if(timer) clearInterval(timer);
+  timer=setInterval(()=>showSlide(current+1),5000);
+}
+if(slides.length){
+  showSlide(0);
+  restartCarousel();
+  document.querySelector('.prev')?.addEventListener('click',()=>{showSlide(current-1);restartCarousel();});
+  document.querySelector('.next')?.addEventListener('click',()=>{showSlide(current+1);restartCarousel();});
+  dots.forEach((dot,i)=>dot.addEventListener('click',()=>{showSlide(i);restartCarousel();}));
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){if(timer) clearInterval(timer);}
+    else restartCarousel();
+  });
+}
+document.getElementById('menuToggle')?.addEventListener('click',()=>{
+  document.getElementById('mainNav')?.classList.toggle('open');
+});
 </script></body></html>
